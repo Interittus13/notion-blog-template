@@ -47,4 +47,5 @@ yarn-error.log*
 **/public/workbox-*.js.map
 **/public/worker-*.js.map
 **/public/sitemap.xml
-interittus-GA-key.json
+# GA service account key (if you add server analytics later)
+*-GA-key.json

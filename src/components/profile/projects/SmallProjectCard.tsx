@@ -41,9 +41,9 @@ export const SmallProjectCard: React.FC<SmallProjectCardProps> = ({ project, ind
           <h3 className="text-2xl font-black text-zinc-900 dark:text-zinc-100 tracking-tight leading-none group-hover:text-orange-500 transition-colors">
             {project.name}
           </h3>
-          <PostMetricBadge 
-            label={project.category === 'Other' ? 'Side Project' : project.category} 
-            level="Low" 
+          <PostMetricBadge
+            label={project.category === 'Other' ? 'Side Project' : (project.category || 'Project')}
+            level="Low"
             className="mt-2"
           />
         </div>

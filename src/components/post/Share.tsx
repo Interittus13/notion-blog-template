@@ -3,7 +3,7 @@
 import React, { useCallback, useMemo, useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { SiX, SiLinkedin, SiWhatsapp, SiReddit, SiTelegram } from '@icons-pack/react-simple-icons'
-import { me } from '@/src/config/me'
+import { siteConfig } from '@/src/config/site'
 
 const LinkIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -35,8 +35,8 @@ function useShareActions() {
     setOrigin(window.location.origin)
   }, [])
 
-  const shareUrl = useMemo(() => (origin || me.site) + pathname, [pathname, origin])
-  const shareText = 'Check out this post on interittus13.in!'
+  const shareUrl = useMemo(() => (origin || siteConfig.url) + pathname, [pathname, origin])
+  const shareText = `Check out this post on ${siteConfig.name}!`
 
   const handleCopy = useCallback(() => {
     navigator.clipboard.writeText(shareUrl)

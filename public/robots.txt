@@ -2,8 +2,6 @@
 User-agent: *
 Allow: /
 
-# Host
-Host: https://interittus13.in
-
-# Sitemaps
-Sitemap: https://interittus13.in/sitemap.xml
+# Set Host and Sitemap to your production domain after deploy.
+# Host: https://your-domain.com
+# Sitemap: https://your-domain.com/sitemap.xml

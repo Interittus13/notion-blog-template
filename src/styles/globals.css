@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "@waline/client/waline.css";
 
 @variant dark (&:where(.dark, .dark *));
 

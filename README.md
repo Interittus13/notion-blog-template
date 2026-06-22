@@ -1,82 +1,93 @@
-# interittus13.in
+# Next.js + Notion Blog Template
 
-Personal blog and portfolio site for **[Arpit Gupta](https://interittus13.in)** — DevOps, cloud infrastructure, and platform engineering notes.
+A **starter template** for deploying your own Notion-powered blog with Next.js 15, Giscus comments, dark mode, SEO, RSS, and an optional `/me` portfolio page.
 
-This repository is the **production source** for [interittus13.in](https://interittus13.in). It is public for transparency and version history, but it is **not** a starter template or boilerplate for other projects. Configuration, analytics IDs, AdSense publisher data, and deployment targets are specific to this site.
+Use the **Use this template** button on GitHub, or fork and clone this repository.
 
-## Live site
+## Features
 
-| | |
-|---|---|
-| **URL** | [https://interittus13.in](https://interittus13.in) |
-| **Author** | Arpit Gupta |
-| **Email** | [arpit.gupta.0121@gmail.com](mailto:arpit.gupta.0121@gmail.com) |
+| Included | Intentionally omitted |
+|----------|----------------------|
+| Notion CMS (posts, tags, categories) | Google AdSense / ads |
+| Giscus comments (GitHub Discussions) | Waline + Postgres server |
+| Dark mode, RSS, sitemap, JSON-LD | Server-side GA4 / engagement badges |
+| Generic `/me` about + projects page | PWA / install prompt |
+| Infinite-scroll post feed | Cookie consent banner |
 
-## What this repo contains
+Advanced features (analytics, self-hosted comments, ads) are left for you to add on your own fork.
 
-- **Blog app** (Next.js 15, App Router) — Notion-backed posts, engagement badges, Waline comments, GA4, consent-gated AdSense
-- **Waline server** (`waline/`) — separate Vercel deployment with Supabase Postgres
-- **Site-specific assets** — e.g. [`public/ads.txt`](public/ads.txt) with this site's AdSense publisher line (`pub-4955135768878204`)
+## Quick start
 
-Do not copy `ads.txt`, env values, or Vercel project settings into another domain without updating them for that property.
+### 1. Use the template
 
-## Stack
+Create a new repository from this template on GitHub.
 
-- Next.js 15, React 18, Tailwind CSS v4
-- Notion API (content CMS)
-- Waline + Supabase (comments)
-- Google Analytics 4 + Consent Mode v2
-- Google AdSense (optional, consent-gated)
-- PWA via `next-pwa` — installable on mobile home screen
-- iOS-inspired UI — liquid glass surfaces, Framer Motion transitions, mobile bottom tab bar
+### 2. Notion setup
 
-## Local development
+See [docs/notion-setup.md](docs/notion-setup.md) for database properties and integration steps.
 
-Requires private credentials (Notion, GA4, Waline, etc.). Secrets live in `.env.local` only — never commit them.
+### 3. Environment variables
 
 ```bash
-cp .env.example .env.local   # fill in your values for a local/staging setup
+cp .env.example .env.local
+```
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `NOTION_TOKEN` | Yes | Notion integration secret |
+| `NOTION_DATABASE_ID` | Yes | Posts database ID |
+| `NEXT_PUBLIC_SITE_URL` | Yes | Production URL (e.g. `https://myblog.dev`) |
+| `NEXT_PUBLIC_GISCUS_REPO` | For comments | `owner/repo` with Discussions enabled |
+| `NEXT_PUBLIC_GISCUS_REPO_ID` | For comments | From [giscus.app](https://giscus.app) |
+| `NEXT_PUBLIC_GISCUS_CATEGORY` | For comments | Discussion category name |
+| `NEXT_PUBLIC_GISCUS_CATEGORY_ID` | For comments | Category ID from giscus.app |
+| `NOTION_PROJECT_DATABASE_ID` | Optional | Projects for `/me` page |
+
+### 4. Customize site config
+
+Edit these files with your name, links, and copy:
+
+- [`src/config/site.ts`](src/config/site.ts) — site name, URL, author, social links
+- [`src/config/me.ts`](src/config/me.ts) — about page content
+- [`public/static/images/`](public/static/images/) — replace `og.png` and `portrait.png`
+
+### 5. Giscus setup
+
+1. Enable **GitHub Discussions** on your repository.
+2. Install the [Giscus GitHub App](https://github.com/apps/giscus) for that repo.
+3. Open [giscus.app](https://giscus.app), enter your repo, and copy the configuration values into `.env.local`.
+4. Redeploy after setting env vars on Vercel.
+
+### 6. Run locally
+
+```bash
 npm install
 npm run dev
 ```
 
-`.env.example` documents variable names; production values are set in the **blog** and **Waline** Vercel projects.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Deployment
+### 7. Deploy to Vercel
 
-| Vercel project | Root directory | Domain |
-|----------------|----------------|--------|
-| Blog | `/` (repo root) | `interittus13.in` |
-| Waline | `waline/` | separate `*.vercel.app` URL |
+1. Import the repository on [Vercel](https://vercel.com).
+2. Add all env vars from `.env.example`.
+3. Set `NEXT_PUBLIC_SITE_URL` to your production domain.
+4. Update [`public/robots.txt`](public/robots.txt) with your `Host` and `Sitemap` lines after the first deploy.
 
-Production deploys from `main`. Feature work merges into `dev` first, then `main` after QA.
+## Project structure
 
-## AdSense (this site)
+```
+src/
+  app/           # Next.js App Router pages
+  components/    # UI, post renderer, Giscus
+  config/        # site.ts, me.ts, blog.ts
+  lib/notion/    # Notion API client
+  lib/apis/      # Post fetching pipeline
+```
 
-Publisher ID: `ca-pub-4955135768878204`
+## Syncing from upstream
 
-- [`public/ads.txt`](public/ads.txt) — committed for `interittus13.in`; verify at [interittus13.in/ads.txt](https://interittus13.in/ads.txt)
-- Verification meta tag renders when `NEXT_PUBLIC_ADSENSE_CLIENT_ID` is set on the **blog** Vercel project
-- Ads load only after cookie consent; slot IDs and `NEXT_PUBLIC_ENABLE_ADS=true` are set after AdSense account approval
-
-## Comments (Waline)
-
-Comments run on a **dedicated Waline Vercel project** connected to Supabase. The blog reads `NEXT_PUBLIC_WALINE_SERVER_URL` from its own env.
-
-Production hardening on the Waline project:
-
-| Variable | Purpose |
-|----------|---------|
-| `SITE_URL` | `https://interittus13.in` |
-| `COMMENT_AUDIT` | `true` — comments require approval |
-| `SECURE_DOMAINS` | `interittus13.in,<waline-host>.vercel.app` |
-| `IPQPS` | Rate limit per IP |
-
-`waline/index.cjs` uses the Supabase **session pooler** host when Vercel injects a direct `db.*.supabase.co` URL. See [`waline/`](waline/) and past deploy notes if `ENOTFOUND` appears.
-
-## Analytics
-
-GA4 property is configured for `interittus13.in`. Register `blog_slug` as an event-scoped custom dimension in GA4 Admin for per-post engagement reporting.
+This template is periodically updated from a private production blog. See [SYNC.md](SYNC.md) for the maintainer workflow and [TEMPLATE_CHANGELOG.md](TEMPLATE_CHANGELOG.md) for release notes.
 
 ## Credits
 

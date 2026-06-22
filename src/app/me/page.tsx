@@ -56,11 +56,7 @@ export default async function MePage() {
               </h1>
               <div className="flex items-center gap-2 flex-wrap mb-6">
                 {me.roles.map((role) => (
-                  <PostMetricBadge
-                    key={role}
-                    label={role}
-                    level="High"
-                  />
+                  <PostMetricBadge key={role} label={role} />
                 ))}
               </div>
               <p className="text-xl md:text-2xl text-zinc-500 dark:text-zinc-400 font-medium leading-relaxed max-w-xl">

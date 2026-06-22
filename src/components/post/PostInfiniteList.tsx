@@ -10,8 +10,6 @@ import FormattedDate from '@/src/components/ui/FormattedDate'
 import ThemedImage from './ThemedImage'
 import { pickCoverPost } from '@/src/lib/images/coverPost'
 import { PostCardSkeleton } from '@/src/components/skeletons/PostCardSkeleton'
-import { PostMetricBadge } from './PostMetricBadge'
-
 const fetcher = (url: string) => fetch(url).then((res) => res.json())
 
 const PAGE_SIZE = 10
@@ -106,13 +104,6 @@ export default function PostInfiniteList({
                     <FormattedDate 
                       date={post.date.start_date} 
                       className="text-[0.65rem] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-[0.2em] whitespace-nowrap"
-                    />
-                  </div>
-                  <div className="flex-shrink-0">
-                    <PostMetricBadge
-                      engagement={post.engagement}
-                      section="post"
-                      showCount={false}
                     />
                   </div>
                 </div>

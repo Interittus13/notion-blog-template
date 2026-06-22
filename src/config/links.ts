@@ -1,19 +1,21 @@
 import { SocialLink } from '../types'
+import { siteConfig } from './site'
 
+/** TODO: Replace URLs and handles with your own social profiles. */
 export const links: readonly SocialLink[] = [
   {
-    url: 'https://github.com/interittus13',
+    url: siteConfig.social.github,
     icon: 'SiGithub',
     color: 'from-[#24292f] to-[#040d21]',
     fill: 'fill-[#181717]',
     border: 'border-[#181717]',
     text: 'text-[#181717]',
     shadow: 'shadow-true-gray-400',
-    id: 'interittus13',
+    id: siteConfig.author.nickname,
     name: 'GitHub',
   },
   {
-    url: 'http://linkedin.com/in/interittus13/',
+    url: siteConfig.social.linkedin,
     icon: 'SiLinkedin',
     fill: 'fill-[#0A66C2]',
     border: 'border-[#0A66C2]',
@@ -23,25 +25,14 @@ export const links: readonly SocialLink[] = [
     name: 'LinkedIn',
   },
   {
-    url: 'https://x.com/interittus13',
+    url: siteConfig.social.twitter,
     icon: 'SiX',
-    color:
-      'from-[#1DA1F2] to-[#1DA1F2] dark:(from-[#1DA1F2] to-[#1DA1F2])',
+    color: 'from-[#1DA1F2] to-[#1DA1F2] dark:(from-[#1DA1F2] to-[#1DA1F2])',
     fill: 'fill-[#1DA1F2]',
     border: 'border-[#1DA1F2]',
     shadow: 'shadow-blue-300',
     text: 'text-[#1DA1F2]',
     id: 'optional',
     name: 'X',
-  },
-  {
-    url: 'https://instagram.com/interittus13',
-    icon: 'SiInstagram',
-    color: 'from-[#C13584] to-[#F56040]',
-    fill: 'fill-[#da282a]',
-    border: 'border-[#da282a]',
-    shadow: 'shadow-red-300',
-    text: 'text-[#da282a]',
-    name: 'Instagram',
   },
 ]
