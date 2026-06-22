@@ -35,8 +35,6 @@ const QUALITY_BY_PRESET: Record<CoverSizePreset, number> = {
   hero: 82,
   'card-full': 68,
   'card-half': 68,
-  'card-third': 65,
-  strip: 65,
   thumb: 60,
 }
 

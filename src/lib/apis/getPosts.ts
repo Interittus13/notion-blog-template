@@ -16,14 +16,6 @@ const getNotionImage = (file: any): string | undefined => {
   return undefined
 }
 
-function readNotionCheckbox(props: Record<string, unknown>, names: string[]): boolean {
-  for (const name of names) {
-    const prop = props[name] as { type?: string; checkbox?: boolean } | undefined
-    if (prop?.type === 'checkbox') return !!prop.checkbox
-  }
-  return false
-}
-
 const BLUR_CONCURRENCY = 2
 
 async function mapWithConcurrency<T, R>(
@@ -103,14 +95,6 @@ export const getPosts = cache(async function (): Promise<TPost[]> {
       props['SEO Description']?.type === 'rich_text' ? (props['SEO Description'] as any).rich_text : []
     )
 
-    const featured = readNotionCheckbox(props, ['Featured', 'featured', 'Pin'])
-    const editorsPick = readNotionCheckbox(props, [
-      "Editor's Pick",
-      'Editors Pick',
-      'Editor Pick',
-      'editorsPick',
-    ])
-
     return {
       id: page.id,
       title,
@@ -126,8 +110,6 @@ export const getPosts = cache(async function (): Promise<TPost[]> {
       thumbnailSource,
       seoTitle,
       seoDescription,
-      featured,
-      editorsPick,
     } satisfies TPost
   })
 

@@ -19,7 +19,6 @@ export const siteConfig = {
   },
   notion: {
     databaseId: process.env.NOTION_DATABASE_ID,
-    projectDatabaseId: process.env.NOTION_PROJECT_DATABASE_ID,
   },
   watermark: {
     enabled: false,

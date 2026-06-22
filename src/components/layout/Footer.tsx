@@ -59,10 +59,23 @@ export default function Footer() {
         </div>
 
         <div className="pt-10 border-t border-zinc-100 dark:border-zinc-800/50 flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="text-[0.6rem] font-black text-zinc-300 dark:text-zinc-600 uppercase tracking-[0.3em] flex items-center gap-3">
-            <span className="w-8 h-[1px] bg-zinc-200 dark:bg-zinc-800" />
-            © {thisYear} {me.name}
-            <span className="w-8 h-[1px] bg-zinc-200 dark:bg-zinc-800" />
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+            <div className="text-[0.6rem] font-black text-zinc-300 dark:text-zinc-600 uppercase tracking-[0.3em] flex items-center gap-3">
+              <span className="w-8 h-[1px] bg-zinc-200 dark:bg-zinc-800" />
+              © {thisYear} {me.name}
+              <span className="w-8 h-[1px] bg-zinc-200 dark:bg-zinc-800" />
+            </div>
+            <p className="text-[0.6rem] font-black text-zinc-400 dark:text-zinc-500 uppercase tracking-[0.25em]">
+              by{' '}
+              <a
+                href="https://interittus13.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-orange-500 hover:text-orange-400 transition-colors duration-300"
+              >
+                Interittus13
+              </a>
+            </p>
           </div>
           
           <div className="flex gap-10">

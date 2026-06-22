@@ -6,15 +6,11 @@ Use the **Use this template** button on GitHub, or fork and clone this repositor
 
 ## Features
 
-| Included | Intentionally omitted |
-|----------|----------------------|
-| Notion CMS (posts, tags, categories) | Google AdSense / ads |
-| Giscus comments (GitHub Discussions) | Waline + Postgres server |
-| Dark mode, RSS, sitemap, JSON-LD | Server-side GA4 / engagement badges |
-| Generic `/me` about + projects page | PWA / install prompt |
-| Infinite-scroll post feed | Cookie consent banner |
-
-Advanced features (analytics, self-hosted comments, ads) are left for you to add on your own fork.
+- Notion CMS for posts, tags, categories, and archive
+- Giscus comments via GitHub Discussions
+- Dark mode, RSS, sitemap, and JSON-LD
+- Optional `/me` portfolio page with static project config
+- Infinite-scroll post feed
 
 ## Quick start
 
@@ -41,7 +37,6 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_GISCUS_REPO_ID` | For comments | From [giscus.app](https://giscus.app) |
 | `NEXT_PUBLIC_GISCUS_CATEGORY` | For comments | Discussion category name |
 | `NEXT_PUBLIC_GISCUS_CATEGORY_ID` | For comments | Category ID from giscus.app |
-| `NOTION_PROJECT_DATABASE_ID` | Optional | Projects for `/me` page |
 
 ### 4. Customize site config
 
@@ -49,6 +44,7 @@ Edit these files with your name, links, and copy:
 
 - [`src/config/site.ts`](src/config/site.ts) — site name, URL, author, social links
 - [`src/config/me.ts`](src/config/me.ts) — about page content
+- [`src/config/projects.ts`](src/config/projects.ts) — portfolio projects for `/me`
 - [`public/static/images/`](public/static/images/) — replace `og.png` and `portrait.png`
 
 ### 5. Giscus setup
@@ -80,14 +76,10 @@ Open [http://localhost:3000](http://localhost:3000).
 src/
   app/           # Next.js App Router pages
   components/    # UI, post renderer, Giscus
-  config/        # site.ts, me.ts, blog.ts
+  config/        # site.ts, me.ts, projects.ts, blog.ts
   lib/notion/    # Notion API client
   lib/apis/      # Post fetching pipeline
 ```
-
-## Syncing from upstream
-
-This template is periodically updated from a private production blog. See [SYNC.md](SYNC.md) for the maintainer workflow and [TEMPLATE_CHANGELOG.md](TEMPLATE_CHANGELOG.md) for release notes.
 
 ## Credits
 

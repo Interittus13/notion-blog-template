@@ -34,11 +34,9 @@ https://www.notion.so/yourworkspace/DATABASE_ID?v=...
 
 Set `NOTION_DATABASE_ID` in `.env.local`.
 
-## 3. Optional projects database (`/me` page)
+Portfolio projects on `/me` are configured in [`src/config/projects.ts`](../src/config/projects.ts), not in Notion.
 
-For portfolio projects on `/me`, create a second database and set `NOTION_PROJECT_DATABASE_ID`. If omitted, the projects section stays empty and static config in `src/config/me.ts` is still shown.
-
-## 4. Publish workflow
+## 3. Publish workflow
 
 Only posts with `status` = **Published** appear on the site (see `src/lib/apis/filterPosts.ts`).
 

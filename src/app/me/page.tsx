@@ -1,4 +1,3 @@
-import { getMeData } from '@/src/lib/notion/getMeData'
 import Image from 'next/image'
 import Overview from '@/src/components/profile/Overview'
 import { ModernProjectSection } from '@/src/components/profile/projects/ModernProjectSection'
@@ -17,8 +16,7 @@ export const metadata: Metadata = getMetadata({
   image: '/static/images/og.png',
 })
 
-export default async function MePage() {
-  const me = await getMeData()
+export default function MePage() {
 
   return (
     <main className="min-h-screen">

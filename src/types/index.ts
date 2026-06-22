@@ -21,27 +21,6 @@ export type TPost = {
     blurLight?: string;
     blurDark?: string;
   };
-  /** Manual CMS flag — overrides algorithmic hero selection. */
-  featured?: boolean;
-  /** Manual CMS flag — shown in Editor's Picks strip with "Editor's Pick" badge. */
-  editorsPick?: boolean;
-  metrics?: {
-    totalViews: number;
-    weeklyViews: number;
-    recentViews: number;
-    recentScore: number;
-    weeklyScore?: number;
-  };
-  engagement?: {
-    level: 'High' | 'Medium' | 'Low';
-    label: string; // Backward-compatible default label (global label)
-    globalLabel?: string;
-    sectionLabels?: Partial<Record<'post' | 'recommended' | 'trending', string>>;
-    secondarySignal?: string;
-    views: string;
-    readTime: string;
-    score: number;
-  };
 };
 
 export type TPosts = TPost[];

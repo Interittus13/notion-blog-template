@@ -1,4 +1,5 @@
 import { links } from '../config/links'
+import { projects } from './projects'
 import { siteConfig } from './site'
 
 /** TODO: Replace placeholder copy, education, skills, and project sections. */
@@ -56,12 +57,7 @@ export const me = {
       color: 'blue',
     },
   ],
-  projects: {
-    employee: [],
-    freelancer: [],
-    openSource: [],
-    other: [],
-  },
+  projects,
   skills: [
     {
       title: 'Skills',

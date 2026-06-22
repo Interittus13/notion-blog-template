@@ -13,8 +13,6 @@ import { me } from '@/src/config/me'
 import { getMetadata } from '@/src/lib/utils/seo'
 import { ArticleHero } from '@/src/components/post/ArticleHero'
 import PostTags from '@/src/components/post/PostTags'
-import { getRecommendedPosts } from '@/src/lib/recommendations'
-import { RecommendedPosts } from '@/src/components/post/RecommendedPosts'
 import JsonLd from '@/src/components/seo/JsonLd'
 import { getBlogPostingJsonLd, getBreadcrumbJsonLd } from '@/src/lib/utils/structured-data'
 import { categoryPath } from '@/src/lib/utils/url'
@@ -66,8 +64,6 @@ export default async function PostPage({
       pageIndex + 1 < filteredPosts.length ? filteredPosts[pageIndex + 1] : null
     ),
   ])
-
-  const recommended = getRecommendedPosts(post, filteredPosts, 3)
 
   const breadcrumbs = getBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
@@ -123,9 +119,7 @@ export default async function PostPage({
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 lg:mt-24 space-y-12">
-          <RecommendedPosts posts={recommended} />
-
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 lg:mt-24">
           <div
             id="post-discussion"
             className="pb-24 pt-8 border-t border-zinc-100 dark:border-zinc-800"

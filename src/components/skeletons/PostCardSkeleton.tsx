@@ -1,29 +1,16 @@
 import { Skeleton, SkeletonLine } from '@/src/components/ui/Skeleton'
 
 type PostCardSkeletonProps = {
-  variant?: 'full' | 'half' | 'third' | 'strip'
+  variant?: 'full' | 'half'
 }
 
 export function PostCardSkeleton({ variant = 'half' }: PostCardSkeletonProps) {
-  const colSpan =
-    variant === 'full'
-      ? 'md:col-span-12'
-      : variant === 'third'
-        ? 'md:col-span-4'
-        : 'md:col-span-6'
-
-  const imageHeight =
-    variant === 'full'
-      ? 'h-80 md:h-[350px]'
-      : variant === 'strip'
-        ? 'aspect-[4/3]'
-        : 'h-64'
-
-  const widthClass = variant === 'strip' ? 'w-[280px] md:w-auto flex-none' : ''
+  const colSpan = variant === 'full' ? 'md:col-span-12' : 'md:col-span-6'
+  const imageHeight = variant === 'full' ? 'h-80 md:h-[350px]' : 'h-64'
 
   return (
     <div
-      className={`flex flex-col bg-white dark:bg-zinc-900 rounded-[2.5rem] overflow-hidden border border-zinc-100/80 dark:border-zinc-800/80 shadow-xl shadow-zinc-200/30 dark:shadow-none ${colSpan} ${widthClass}`}
+      className={`flex flex-col bg-white dark:bg-zinc-900 rounded-[2.5rem] overflow-hidden border border-zinc-100/80 dark:border-zinc-800/80 shadow-xl shadow-zinc-200/30 dark:shadow-none ${colSpan}`}
     >
       <Skeleton className={`w-full ${imageHeight} rounded-none`} />
       <div className="p-8 space-y-4">
