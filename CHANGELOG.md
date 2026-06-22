@@ -1,6 +1,6 @@
 # Template changelog
 
-## v1.0.0 — 2026-06-18
+## v1.0.0 — 2026-06-22
 
 Initial public template release.
 
@@ -8,6 +8,5 @@ Initial public template release.
 - Giscus comments via GitHub Discussions
 - Generic `/me` portfolio page with placeholder config
 - Dark mode, SEO metadata, RSS, sitemap, JSON-LD
-- Stripped: Waline, AdSense, GA4 (client + server), PWA, engagement widgets
 
 Derived from [interittus13.in](https://interittus13.in) production codebase.
