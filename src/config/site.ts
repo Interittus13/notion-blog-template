@@ -20,8 +20,4 @@ export const siteConfig = {
   notion: {
     databaseId: process.env.NOTION_DATABASE_ID,
   },
-  watermark: {
-    enabled: false,
-    label: 'myblog.example.com',
-  },
 } as const

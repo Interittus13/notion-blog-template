@@ -2,7 +2,6 @@
 
 import React, { Fragment, useState, useRef, useEffect, useCallback } from 'react'
 import Image from 'next/image'
-import ImageGuard from './ImageGuard'
 import { Dialog, Transition } from '@headlessui/react'
 
 interface ImageLightboxProps {
@@ -196,21 +195,17 @@ export default function ImageLightbox({ isOpen, onClose, src, alt }: ImageLightb
                     opacity: opacity
                   }}
                 >
-                  <ImageGuard 
-                    showInteractionLayer={false} 
-                    showWatermark={false}
-                    className="w-auto h-auto rounded-sm shadow-2xl"
-                  >
+                  <div className="relative w-auto h-auto rounded-sm shadow-2xl">
                     <Image
                       src={src}
                       alt={alt}
                       width={1920}
                       height={1080}
-                      className="w-auto h-auto max-w-[95vw] max-h-[95vh] object-contain pointer-events-none"
-                      unoptimized 
+                      className="w-auto h-auto max-w-[95vw] max-h-[95vh] object-contain"
+                      unoptimized
                       priority
                     />
-                  </ImageGuard>
+                  </div>
                 </div>
 
                 {/* Help hint for mobile - only in base state */}

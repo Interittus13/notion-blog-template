@@ -4,7 +4,6 @@ import { useTheme } from 'next-themes'
 import { useMemo, useState, useEffect } from 'react'
 import Image from 'next/image'
 import { useMounted } from '@/src/hooks/useMounted'
-import ImageGuard from '@/src/components/ui/ImageGuard'
 import { Skeleton } from '@/src/components/ui/Skeleton'
 import type { CoverImagePost } from '@/src/lib/images/coverPost'
 import { getCoverSizes, type CoverSizePreset } from '@/src/lib/images/coverSizes'
@@ -24,8 +23,6 @@ export interface ThemedImageProps {
   sizePreset?: CoverSizePreset
   className?: string
   priority?: boolean
-  href?: string
-  showWatermark?: boolean
 }
 
 const EMPTY_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
@@ -44,8 +41,6 @@ const ThemedImage = ({
   sizePreset = 'card-half',
   className = '',
   priority = false,
-  href,
-  showWatermark = true,
 }: ThemedImageProps) => {
   const { resolvedTheme } = useTheme()
   const mounted = useMounted()
@@ -71,7 +66,7 @@ const ThemedImage = ({
   const isCoverProxy = imgSrc.startsWith('/api/cover/')
 
   return (
-    <ImageGuard className={className} href={href} showWatermark={showWatermark}>
+    <div className={`relative overflow-hidden w-full h-full ${className}`}>
       {!loaded && <Skeleton className="absolute inset-0 z-[1] rounded-none" />}
       <Image
         key={imgSrc}
@@ -80,14 +75,7 @@ const ThemedImage = ({
         quality={resolvedQuality}
         unoptimized={isCoverProxy}
         fill
-        className={`transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
-        style={{
-          objectFit: 'cover',
-          pointerEvents: 'none',
-          userSelect: 'none',
-        }}
-        draggable={false}
-        onDragStart={(e) => e.preventDefault()}
+        className={`object-cover transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
         alt={post.title}
         placeholder={hasBlur ? 'blur' : 'empty'}
         {...(hasBlur ? { blurDataURL: blurSrc } : {})}
@@ -102,7 +90,7 @@ const ThemedImage = ({
           }
         }}
       />
-    </ImageGuard>
+    </div>
   )
 }
 

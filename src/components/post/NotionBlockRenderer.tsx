@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import ImageGuard from '@/src/components/ui/ImageGuard'
 import ImageLightbox from '@/src/components/ui/ImageLightbox'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
@@ -104,17 +103,15 @@ function ImageBlock({ url, alt, caption }: { url: string; alt: string; caption: 
           className="relative w-full rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-700/50 shadow-sm group/image cursor-zoom-in transition-transform duration-300 active:scale-[0.98]"
           onClick={() => setIsOpen(true)}
         >
-          <ImageGuard showInteractionLayer={false}>
-            <Image
-              src={url}
-              alt={alt}
-              width={1200}
-              height={800}
-              className="w-full h-auto object-cover transition-transform duration-500 group-hover/image:scale-[1.02]"
-              loading="lazy"
-              unoptimized
-            />
-          </ImageGuard>
+          <Image
+            src={url}
+            alt={alt}
+            width={1200}
+            height={800}
+            className="w-full h-auto object-cover transition-transform duration-500 group-hover/image:scale-[1.02]"
+            loading="lazy"
+            unoptimized
+          />
         </div>
         {caption && (
           <figcaption className="text-center text-sm text-zinc-400 mt-3 italic">

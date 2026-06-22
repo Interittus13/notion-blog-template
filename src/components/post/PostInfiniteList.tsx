@@ -84,10 +84,8 @@ export default function PostInfiniteList({
               </Link>
 
               <div className={`relative ${imageHeight} w-full overflow-hidden`}>
-                {/* ThemedImage handles its own higher z-index (z-20+) ImageGuard for protection */}
                 <ThemedImage
                   post={pickCoverPost(post)}
-                  href={`/posts/${post.slug}`}
                   className="object-cover w-full h-full"
                   sizePreset={patternIndex === 0 ? 'card-full' : 'card-half'}
                 />

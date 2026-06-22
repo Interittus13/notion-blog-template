@@ -4,7 +4,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { getIconByName } from '@/src/lib/utils/iconMap'
 import { me } from '@/src/config/me'
-import ImageGuard from '@/src/components/ui/ImageGuard'
 
 const portraitPlaceholder = `data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAIAAAACUFjqAAAACXBIWXMAAAsTAAALEwEAmpwYAAABQUlEQVQYlQE2Acn+ANV6g9Z8hdV6htZ9iNFseO7KzfDQ1NJyfdZ/iNV6gwCvACStAButABioAAjJU2X78vTANUeqABCsABWvACIAqAAArwAA1n+Gy1th0nZc1oF2z2hv3I+UuAosqAAAANF/APXis/////////Tt4sbCvf////////HaeNF+AADt5wD////j8+ZSunYAnDUAgw8ArWSZ0UXw3wDq4QAA0OQA//7/NpJWAH0uKng4U5tWAGUlAGwArNIAw90AADe4qv///7yOg9eAg7CSjtm3ss54e8F3cK7eowCbhAAAQq+6yOL89+rfx6OvoYynnH3p173+/PJipNsAObAAAABKFxpuR5R9AJUAn60+SaASAJsUZoWVAAtcAABLAG4fUXIHUQBAHwCjAIlPN3KCOQCKAEElNnEQUG0hUclYmR7EScPpAAAAAElFTkSuQmCC`
 
@@ -17,16 +16,14 @@ export const WidgetMeSmall: React.FC = () => {
       <Link href="/me" className="absolute inset-0 z-10" />
       <div className="flex flex-col h-full items-center justify-between text-center">
         <div className="relative w-24 h-24 rounded-[1.5rem] overflow-hidden shadow-xl border-4 border-white dark:border-zinc-800">
-          <ImageGuard href="/me">
-            <Image
-              src={me.image}
-              fill
-              className="object-cover"
-              alt={me.name}
-              placeholder="blur"
-              blurDataURL={portraitPlaceholder}
-            />
-          </ImageGuard>
+          <Image
+            src={me.image}
+            fill
+            className="object-cover"
+            alt={me.name}
+            placeholder="blur"
+            blurDataURL={portraitPlaceholder}
+          />
         </div>
 
         <div className="mt-4">
@@ -69,7 +66,6 @@ export const WidgetMeMedium: React.FC<{ fix?: boolean }> = ({ fix }) => {
       <div className="flex flex-col h-full p-6 lg:p-8">
         <div className="flex items-center gap-5 lg:gap-6">
           <div className="relative aspect-square w-20 lg:w-24 flex-none rounded-[1.5rem] lg:rounded-[2rem] overflow-hidden shadow-2xl border-[3px] lg:border-4 border-white dark:border-zinc-800 transition-transform duration-700">
-            {/* <ImageGuard href="/me"> */}
             <Image
               src={me.image}
               fill
@@ -78,7 +74,6 @@ export const WidgetMeMedium: React.FC<{ fix?: boolean }> = ({ fix }) => {
               placeholder="blur"
               blurDataURL={portraitPlaceholder}
             />
-            {/* </ImageGuard> */}
           </div>
 
           <div className="flex flex-col justify-center">
