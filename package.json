@@ -1,11 +1,11 @@
 {
-  "name": "next-notion-blog-template",
+  "name": "notion-blog-template",
   "version": "1.0.0",
   "private": false,
   "description": "Notion-powered personal blog template with Next.js, Giscus comments, and dark mode.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Interittus13/next-notion-blog-template.git"
+    "url": "https://github.com/Interittus13/notion-blog-template.git"
   },
   "author": "Arpit Gupta <arpit.gupta.0121@gmail.com>",
   "license": "MIT",

@@ -25,7 +25,7 @@ cd /path/to/interittus13.in-private
 git log --oneline main
 
 # 2. In the template repo, cherry-pick or manually apply the patch
-cd /path/to/next-notion-blog-template
+cd /path/to/notion-blog-template
 git cherry-pick <commit-sha>   # only if the commit is template-safe
 
 # 3. Re-run the strip checklist (no ads/analytics/waline leaked)
