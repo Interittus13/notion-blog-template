@@ -29,7 +29,7 @@
     "react-dom": "^18.3.1",
     "react-intersection-observer": "^10.0.3",
     "react-moment": "^1.2.2",
-    "react-syntax-highlighter": "^15.6.6",
+    "react-syntax-highlighter": "^16.1.1",
     "sharp": "^0.32.1",
     "swr": "^1.1.2",
     "transliteration": "^2.2.0"
