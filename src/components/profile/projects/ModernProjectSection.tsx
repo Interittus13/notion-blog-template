@@ -1,6 +1,7 @@
 import React from 'react'
 import { ModernProjectCard } from './ModernProjectCard'
 import { ProjectSpotlight } from './ProjectSpotlight'
+import { OpenSourceProjectCard } from './OpenSourceProjectCard'
 import { SmallProjectCard } from './SmallProjectCard'
 import { Project } from '@/src/types'
 
@@ -59,7 +60,7 @@ export const ModernProjectSection: React.FC<ModernProjectSectionProps> = ({ proj
             {/* ... */}
             <div className="grid grid-cols-1 gap-12">
               {projects.openSource.map((project, index) => (
-                <ModernProjectCard key={project.name} project={project} index={index} />
+                <OpenSourceProjectCard key={project.name} project={project} index={index} />
               ))}
             </div>
           </div>

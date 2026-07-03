@@ -50,11 +50,8 @@ export const projects: {
         'A starter template for deploying a Notion-powered blog with Next.js — posts, tags, Giscus comments, and dark mode out of the box.',
       link: 'https://github.com/Interittus13/notion-blog-template',
       live_url: 'https://notion-blog-template.vercel.app',
-      image:
-        'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
       logo: defaultLogo,
-      tip: 'Fork-friendly template with static config for the /me portfolio page.',
-      tags: ['Next.js', 'Notion', 'Open Source'],
+      tags: ['Next.js', 'Notion', 'MIT'],
       category: 'Open Source',
     },
     {
@@ -62,8 +59,6 @@ export const projects: {
       description:
         'Lightweight utility for proxying and resizing remote images in Next.js API routes — handy for expiring Notion file URLs.',
       link: 'https://github.com/yourhandle/next-image-proxy',
-      image:
-        'https://images.unsplash.com/photo-1618401471357-baf7650aaeb7?auto=format&fit=crop&w=1200&q=80',
       logo: defaultLogo,
       tags: ['Next.js', 'Images', 'MIT'],
       category: 'Open Source',

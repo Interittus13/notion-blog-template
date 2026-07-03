@@ -17,7 +17,4 @@ export const siteConfig = {
     linkedin: 'https://linkedin.com/in/yourhandle',
     twitter: 'https://x.com/yourhandle',
   },
-  notion: {
-    databaseId: process.env.NOTION_DATABASE_ID,
-  },
 } as const

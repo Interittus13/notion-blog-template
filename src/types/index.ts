@@ -8,15 +8,12 @@ export type TPost = {
   category?: string[];
   summary?: string;
   title: string;
+  author?: string;
   status: TPostStatus[];
   createdTime: string;
-  fullWidth: boolean;
   thumbnail?: string;
   /** Original remote URL — server-side only (cover proxy + blur generation). */
   thumbnailSource?: string;
-  seoTitle?: string;
-  seoDescription?: string;
-  cover?: string;
   coverBlur?: {
     blurLight?: string;
     blurDark?: string;
@@ -25,36 +22,23 @@ export type TPost = {
 
 export type TPosts = TPost[];
 
-export type TTags = {
-  [tagName: string]: number;
-};
-
-export type TagCardProps = {
-  name: string;
-  color: string;
-  count: number;
-};
-
-export type TCategories = { [category: string]: number };
-export type CategoriesProps = { categories: TCategories };
-export type CategoryCardProps = { name: string; color: string; count: number };
-
 export interface SocialLink {
   url: string;
-  icon: any;
-  color: string;
-  fill: string;
-  border: string;
-  text: string;
-  shadow: string;
-  id?: string;
+  icon: string;
   name?: string;
 }
-
 
 export interface SkillGroup {
   title: string;
   items: Skill[];
+}
+
+export interface MeOverview {
+  specialty: string;
+  specialtyTags: string[];
+  footnote: string;
+  rolePrimary: string;
+  roleSecondary: string;
 }
 
 export interface MeConfig {
@@ -65,7 +49,7 @@ export interface MeConfig {
   email: string;
   bio: string;
   social: SocialLink[];
-  overview: any[];
+  overview: MeOverview;
   skills: SkillGroup[];
   education: Education[];
   intro: {
@@ -85,7 +69,7 @@ export interface MeConfig {
 
 export interface Skill {
   name: string;
-  icon: any;
+  icon: string;
   color: string;
 }
 
@@ -96,26 +80,15 @@ export interface Education {
   time: string;
 }
 
-export interface OpenSource {
-  title: string;
-  link: string;
-  website: string;
-  description: string;
-  tags: { name: string; color: string }[];
-}
-
 export interface Project {
   name: string;
   description: string;
   link: string;
-  live_url?: string; // New field for live deployment
+  live_url?: string;
   image?: string;
   logo: { light: string; dark: string };
-  video?: string;
   tip?: string;
   tags?: string[];
   spotlight?: boolean;
   category?: string;
 }
-
-export type ThemeType = "dark" | "light";

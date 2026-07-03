@@ -14,7 +14,7 @@ const NAV_ITEMS = [
   { name: 'Me', link: '/me' },
 ]
 
-export default function Navbar({ toc }: { toc?: any }) {
+export default function Navbar() {
   const pathname = usePathname()
   const [isScrolled, setIsScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)

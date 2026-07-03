@@ -2,7 +2,6 @@ import React from 'react'
 
 interface TagBadgeProps {
   label: string
-  level?: string
   className?: string
   variant?: 'default' | 'minimal'
 }

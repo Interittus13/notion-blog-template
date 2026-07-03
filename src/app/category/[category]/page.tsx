@@ -1,5 +1,6 @@
 import { getPosts } from '@/src/lib/apis'
 import { filterPosts } from '@/src/lib/apis/filterPosts'
+import { toPublicPosts } from '@/src/lib/apis/toPublicPost'
 import PostInfiniteList from '@/src/components/post/PostInfiniteList'
 import { ListLayout } from '@/src/components/layout/ListLayout'
 import { getCategoryBgColor } from '@/src/lib/utils/categoryColors'
@@ -28,7 +29,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const colorClass = getCategoryBgColor(category)
 
   return (
-    <main className="min-h-screen pt-32 pb-20">
+    <main className="min-h-screen pb-20">
       <ListLayout>
         {/* Header Section */}
         <header className="mb-20 text-center" data-aos="fade-up">
@@ -42,7 +43,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         </header>
 
         <PostInfiniteList 
-          initialPosts={categoryPosts.slice(0, 10)} 
+          initialPosts={toPublicPosts(categoryPosts.slice(0, 10))}
           category={category}
         />
       </ListLayout>

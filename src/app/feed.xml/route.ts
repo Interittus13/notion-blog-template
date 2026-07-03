@@ -2,7 +2,9 @@ import { getPosts } from '@/src/lib/apis'
 import { filterPosts } from '@/src/lib/apis/filterPosts'
 import { CONFIG } from '@/src/config/blog'
 import { me } from '@/src/config/me'
+import { getPostAuthor, isSiteAuthor } from '@/src/lib/utils/postAuthor'
 
+/** Must match REVALIDATE in @/src/config/blog (Next.js requires a literal here). */
 export const revalidate = 60
 
 function escapeXml(value: string) {
@@ -22,7 +24,12 @@ export async function GET() {
     .map((post) => {
       const pubDate = new Date(post.date.start_date || post.createdTime).toUTCString()
       const link = `${baseUrl}/posts/${post.slug}`
-      const description = escapeXml(post.summary || post.seoDescription || '')
+      const description = escapeXml(post.summary || '')
+
+      const authorName = escapeXml(getPostAuthor(post))
+      const authorLine = isSiteAuthor(post)
+        ? `${escapeXml(me.email.replace('mailto:', ''))} (${authorName})`
+        : authorName
 
       return `
     <item>
@@ -31,7 +38,7 @@ export async function GET() {
       <guid isPermaLink="true">${link}</guid>
       <description>${description}</description>
       <pubDate>${pubDate}</pubDate>
-      <author>${escapeXml(me.email.replace('mailto:', ''))} (${escapeXml(me.name)})</author>
+      <author>${authorLine}</author>
     </item>`
     })
     .join('')

@@ -1,6 +1,6 @@
 import { cache } from 'react'
 import { fetchNotionPages, richTextToPlainText } from '../notion/fetchNotionDatabase'
-import { TPost } from '../../types'
+import { TPost, TPostStatus } from '../../types'
 import { generateCoverBlur } from '../images/generateBlurDataUrl'
 import { getCoverProxyPath } from '../images/coverSizes'
 
@@ -40,8 +40,39 @@ async function mapWithConcurrency<T, R>(
   return results
 }
 
+function readRichText(props: Record<string, any>, key: string): string {
+  return richTextToPlainText(
+    props[key]?.type === 'rich_text' ? props[key].rich_text : []
+  )
+}
+
+function readSelect(props: Record<string, any>, key: string): string | undefined {
+  return props[key]?.type === 'select'
+    ? (props[key] as any).select?.name
+    : undefined
+}
+
+function readMultiSelect(props: Record<string, any>, key: string): string[] {
+  return props[key]?.type === 'multi_select'
+    ? (props[key] as any).multi_select.map((s: any) => s.name)
+    : []
+}
+
+function readDateStart(props: Record<string, any>, fallback: string): string {
+  const dateStart = props['date']?.type === 'date'
+    ? (props['date'] as any).date?.start
+    : null
+  return dateStart ?? fallback
+}
+
+function readThumbnailFiles(props: Record<string, any>): any[] {
+  return props['thumbnail']?.type === 'files'
+    ? (props['thumbnail'] as any).files
+    : []
+}
+
 export const getPosts = cache(async function (): Promise<TPost[]> {
-  const pages = await fetchNotionPages(process.env.NOTION_DATABASE_ID, 'Post')
+  const pages = await fetchNotionPages(process.env.NOTION_DATABASE_ID)
 
   const posts: TPost[] = pages.map((page) => {
     const props = page.properties
@@ -50,37 +81,19 @@ export const getPosts = cache(async function (): Promise<TPost[]> {
       props['title']?.type === 'title' ? (props['title'] as any).title : []
     )
 
-    const slug = richTextToPlainText(
-      props['slug']?.type === 'rich_text' ? (props['slug'] as any).rich_text : []
-    )
+    const slug = readRichText(props, 'slug')
+    const summary = readRichText(props, 'summary')
+    const author = readSelect(props, 'author')
+    const statusName = readSelect(props, 'status')
+    const status: TPost['status'] = statusName
+      ? [statusName as TPostStatus]
+      : ['Private']
+    const tags = readMultiSelect(props, 'tags')
+    const categorySelect = readSelect(props, 'category')
+    const category = categorySelect ? [categorySelect] : []
+    const startDate = readDateStart(props, page.created_time.split('T')[0])
 
-    const summary = richTextToPlainText(
-      props['summary']?.type === 'rich_text' ? (props['summary'] as any).rich_text : []
-    )
-
-    const statusSelect = props['status']?.type === 'select'
-      ? (props['status'] as any).select?.name
-      : undefined
-    const status: TPost['status'] = statusSelect ? [statusSelect] : ['Private']
-
-    const tags: string[] = props['tags']?.type === 'multi_select'
-      ? (props['tags'] as any).multi_select.map((s: any) => s.name)
-      : []
-
-    const categorySelect = props['category']?.type === 'select'
-      ? (props['category'] as any).select?.name
-      : undefined
-    const category: string[] = categorySelect ? [categorySelect] : []
-
-    const dateStart = props['date']?.type === 'date'
-      ? (props['date'] as any).date?.start
-      : null
-    const startDate = dateStart ?? page.created_time.split('T')[0]
-
-    const thumbnailFiles = (props['thumbnail']?.type === 'files'
-      ? (props['thumbnail'] as any).files
-      : (props['cover']?.type === 'files' ? (props['cover'] as any).files : []))
-
+    const thumbnailFiles = readThumbnailFiles(props)
     const thumbnailSource = thumbnailFiles.length > 0
       ? getNotionImage(thumbnailFiles[0])
       : getNotionImage(page.cover)
@@ -88,28 +101,19 @@ export const getPosts = cache(async function (): Promise<TPost[]> {
     const postSlug = slug || page.id
     const thumbnail = thumbnailSource ? getCoverProxyPath(postSlug) : undefined
 
-    const seoTitle = richTextToPlainText(
-      props['SEO Title']?.type === 'rich_text' ? (props['SEO Title'] as any).rich_text : []
-    )
-    const seoDescription = richTextToPlainText(
-      props['SEO Description']?.type === 'rich_text' ? (props['SEO Description'] as any).rich_text : []
-    )
-
     return {
       id: page.id,
       title,
       slug: postSlug,
       summary,
+      author: author || undefined,
       status,
       tags,
       category,
       date: { start_date: startDate },
       createdTime: page.created_time,
-      fullWidth: false,
       thumbnail,
       thumbnailSource,
-      seoTitle,
-      seoDescription,
     } satisfies TPost
   })
 
