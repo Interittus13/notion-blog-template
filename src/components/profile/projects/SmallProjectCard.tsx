@@ -43,7 +43,6 @@ export const SmallProjectCard: React.FC<SmallProjectCardProps> = ({ project, ind
           </h3>
           <PostMetricBadge
             label={project.category === 'Other' ? 'Side Project' : (project.category || 'Project')}
-            level="Low"
             className="mt-2"
           />
         </div>

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Overview from '@/src/components/profile/Overview'
 import { ModernProjectSection } from '@/src/components/profile/projects/ModernProjectSection'
-import { getIconByName } from '@/src/lib/utils/iconMap'
+import { SocialIconRow } from '@/src/components/profile/SocialIconRow'
 import { me } from '@/src/config/me'
 import { PostMetricBadge } from '@/src/components/post/PostMetricBadge'
 import type { Metadata } from 'next'
@@ -64,24 +64,11 @@ export default function MePage() {
               </p>
 
               {/* Social Icons */}
-              <div className="flex items-center gap-4 mb-8" data-aos="fade-up" data-aos-delay="100">
-                {me.social.map((s) => {
-                  const Icon = getIconByName(s.icon)
-                  if (!Icon) return null
-                  return (
-                    <a
-                      key={s.name}
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group relative flex items-center justify-center w-12 h-12 rounded-2xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 shadow-sm transition-all duration-500 hover:scale-110 active:scale-90 hover:-translate-y-1"
-                      aria-label={s.name}
-                    >
-                      <Icon className="w-5 h-5 transition-all duration-500 text-zinc-900 dark:text-zinc-100 group-hover:scale-110 fill-current" />
-                    </a>
-                  )
-                })}
-              </div>
+              <SocialIconRow
+                links={me.social}
+                size="md"
+                className="mb-8"
+              />
             </div>
           </div>
         </div>

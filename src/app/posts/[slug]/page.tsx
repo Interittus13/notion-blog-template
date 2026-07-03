@@ -9,14 +9,16 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import React from 'react'
 import ReadingProgress from '@/src/components/post/ReadingProgress'
-import { me } from '@/src/config/me'
 import { getMetadata } from '@/src/lib/utils/seo'
+import { getPostAuthor, isSiteAuthor } from '@/src/lib/utils/postAuthor'
 import { ArticleHero } from '@/src/components/post/ArticleHero'
 import PostTags from '@/src/components/post/PostTags'
 import JsonLd from '@/src/components/seo/JsonLd'
 import { getBlogPostingJsonLd, getBreadcrumbJsonLd } from '@/src/lib/utils/structured-data'
 import { categoryPath } from '@/src/lib/utils/url'
+import { isGiscusConfigured } from '@/src/config/blog'
 
+/** Must match REVALIDATE in @/src/config/blog (Next.js requires a literal here). */
 export const revalidate = 60
 
 export async function generateStaticParams() {
@@ -35,13 +37,13 @@ export async function generateMetadata({
   if (!post) return { title: 'Post Not Found' }
 
   return getMetadata({
-    title: post.seoTitle || post.title,
-    description: post.seoDescription || post.summary,
+    title: post.title,
+    description: post.summary,
     url: `/posts/${slug}`,
     image: post.thumbnail,
     type: 'article',
     publishedTime: post.date.start_date,
-    authors: [me.name],
+    authors: [getPostAuthor(post)],
   })
 }
 
@@ -81,9 +83,9 @@ export default async function PostPage({
       <main className="min-h-screen">
         <ArticleHero post={post} />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 md:mt-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-            <div className="lg:col-span-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-5 lg:px-16 mt-10 md:mt-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+            <div className="lg:col-span-8 min-w-0">
               <section className="w-full prose-container">
                 <ContentRenderer blocks={blocks} />
               </section>
@@ -97,6 +99,18 @@ export default async function PostPage({
               <div className="mt-16">
                 <Pagination pagination={{ prev: prevPost, next: nextPost }} />
               </div>
+
+              {isGiscusConfigured() && (
+                <div
+                  id="post-discussion"
+                  className="pb-24 pt-8 mt-16 lg:mt-24 border-t border-zinc-100 dark:border-zinc-800"
+                >
+                  <h2 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-zinc-100 mb-8 italic">
+                    Join the <span className="text-orange-500">Discussion</span>
+                  </h2>
+                  <Comment />
+                </div>
+              )}
             </div>
 
             <aside className="lg:col-span-4">
@@ -105,7 +119,13 @@ export default async function PostPage({
                   <h3 className="text-[0.65rem] font-black tracking-widest uppercase text-zinc-400 dark:text-zinc-500 mb-4">
                     Written By
                   </h3>
-                  <WidgetMeMedium />
+                  {isSiteAuthor(post) ? (
+                    <WidgetMeMedium />
+                  ) : (
+                    <p className="text-xl font-black tracking-tight text-zinc-900 dark:text-zinc-100">
+                      {getPostAuthor(post)}
+                    </p>
+                  )}
                 </div>
 
                 <div className="lg:hidden">
@@ -116,18 +136,6 @@ export default async function PostPage({
                 </div>
               </div>
             </aside>
-          </div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 lg:mt-24">
-          <div
-            id="post-discussion"
-            className="pb-24 pt-8 border-t border-zinc-100 dark:border-zinc-800"
-          >
-            <h2 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-zinc-100 mb-8 italic">
-              Join the <span className="text-orange-500">Discussion</span>
-            </h2>
-            <Comment />
           </div>
         </div>
       </main>

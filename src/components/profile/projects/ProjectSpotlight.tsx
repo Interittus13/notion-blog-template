@@ -80,7 +80,7 @@ export const ProjectSpotlight: React.FC<ProjectSpotlightProps> = ({ projects, he
                <div className="mt-auto flex flex-col gap-8">
                   <div className="flex flex-wrap gap-2">
                     {project.tags?.map(tag => (
-                      <PostMetricBadge key={tag} label={tag} level="Low" />
+                      <PostMetricBadge key={tag} label={tag} />
                     ))}
                   </div>
 

@@ -1,6 +1,7 @@
 import { CONFIG } from '@/src/config/blog'
 import { me } from '@/src/config/me'
 import { TPost } from '@/src/types'
+import { getPostAuthor } from './postAuthor'
 import { getBaseUrl } from './url'
 
 export function getWebSiteJsonLd() {
@@ -16,14 +17,6 @@ export function getWebSiteJsonLd() {
       name: me.name,
       url: baseUrl,
     },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${baseUrl}/tags/{search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
   }
 }
 
@@ -38,14 +31,14 @@ export function getBlogPostingJsonLd(post: TPost) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    headline: post.seoTitle || post.title,
-    description: post.seoDescription || post.summary,
+    headline: post.title,
+    description: post.summary,
     image,
     datePublished: post.date.start_date || post.createdTime,
     dateModified: post.createdTime,
     author: {
       '@type': 'Person',
-      name: me.name,
+      name: getPostAuthor(post),
       url: baseUrl,
     },
     publisher: {

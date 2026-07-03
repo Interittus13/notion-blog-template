@@ -5,11 +5,13 @@ import { getCategoryBgColor, getCategoryTextColor } from '@/src/lib/utils/catego
 import Link from 'next/link'
 import { categoryPath } from '@/src/lib/utils/url'
 import type { Metadata } from 'next'
+import { getMetadata } from '@/src/lib/utils/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = getMetadata({
   title: 'Categories',
   description: 'Browse all blog articles sorted by their technical categories.',
-}
+  url: '/categories',
+})
 
 export default async function CategoriesPage() {
   const posts = await getPosts()

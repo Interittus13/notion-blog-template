@@ -23,24 +23,6 @@ export function getBaseUrl() {
   return siteConfig.url.replace(/\/$/, '')
 }
 
-export function ensureAbsoluteUrl(url: string | undefined): string {
-  if (!url) return '#'
-
-  if (/^(https?:\/\/|mailto:|tel:)/.test(url)) {
-    return url
-  }
-
-  if (url.startsWith('/')) {
-    return url
-  }
-
-  if (url.includes('.') && !url.startsWith('localhost')) {
-    return `https://${url}`
-  }
-
-  return url
-}
-
 export function categoryPath(category: string) {
   return `/category/${encodeURIComponent(category)}`
 }

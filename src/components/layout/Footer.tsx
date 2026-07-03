@@ -11,6 +11,7 @@ import {
 } from '@icons-pack/react-simple-icons'
 import { me } from '@/src/config/me'
 import { CONFIG } from '@/src/config/blog'
+import { siteConfig } from '@/src/config/site'
 
 const FOOTER_TOOLS: { icon: IconType, url: string, name: string }[] = [
   { icon: SiNotion, url: 'https://notion.so', name: 'Notion' },
@@ -32,7 +33,7 @@ export default function Footer() {
               <span className="inline-block w-2.5 h-2.5 rounded-full bg-orange-500 ml-1.5 group-hover:scale-150 transition-transform duration-500" />
             </Link>
             <p className="text-lg text-zinc-500 dark:text-zinc-400 font-medium max-w-sm leading-relaxed opacity-80 decoration-orange-500/10 underline decoration-2 underline-offset-8">
-              Sharing journey through code, design, and digital experiences. Built with a focus on fluid aesthetics and performance.
+              {siteConfig.description}
             </p>
           </div>
           
@@ -65,6 +66,7 @@ export default function Footer() {
               © {thisYear} {me.name}
               <span className="w-8 h-[1px] bg-zinc-200 dark:bg-zinc-800" />
             </div>
+            {/* Template author credit — not site config; do not replace with your own branding */}
             <p className="text-[0.6rem] font-black text-zinc-400 dark:text-zinc-500 uppercase tracking-[0.25em]">
               by{' '}
               <a

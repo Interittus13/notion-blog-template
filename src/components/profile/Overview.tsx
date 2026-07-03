@@ -10,7 +10,29 @@ interface OverviewProps {
   me: MeConfig
 }
 
+function resolveOverview(me: MeConfig) {
+  const firstSkillGroup = me.skills[0]?.items ?? []
+  return {
+    specialty:
+      me.overview.specialty ||
+      me.roles.join(' & ') ||
+      'Your specialties',
+    specialtyTags:
+      me.overview.specialtyTags.length > 0
+        ? me.overview.specialtyTags
+        : firstSkillGroup.slice(0, 4).map((s) => s.name),
+    footnote:
+      me.overview.footnote ||
+      '...and any other challenging technology',
+    rolePrimary: me.overview.rolePrimary || me.roles[0] || '',
+    roleSecondary: me.overview.roleSecondary || me.roles[1] || '',
+  }
+}
+
 const Overview: React.FC<OverviewProps> = ({ me }) => {
+  const overview = resolveOverview(me)
+  const specialtyLines = overview.specialty.split('\n')
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 select-none">
 
@@ -38,15 +60,22 @@ const Overview: React.FC<OverviewProps> = ({ me }) => {
         <p className="relative z-10 text-[0.65rem] font-black uppercase tracking-[0.25em] text-zinc-400 dark:text-zinc-500 mb-2">Specialised in</p>
         <div className="relative z-10 my-8 text-center">
           <p className="text-2xl md:text-3xl font-black leading-tight tracking-tight transition-transform duration-700 group-hover:scale-105">
-            Cloud Infrastructure,<br />DevOps & SRE
-          </p>
-          <div className="mt-8 flex flex-wrap gap-2 justify-center">
-            {['AWS', 'Kubernetes', 'Terraform', 'Docker'].map((t) => (
-              <PostMetricBadge key={t} label={t} level="High" className="shadow-none !bg-white/5 !border-white/10" />
+            {specialtyLines.map((line, i) => (
+              <React.Fragment key={i}>
+                {i > 0 && <br />}
+                {line}
+              </React.Fragment>
             ))}
-          </div>
+          </p>
+          {overview.specialtyTags.length > 0 && (
+            <div className="mt-8 flex flex-wrap gap-2 justify-center">
+              {overview.specialtyTags.map((t) => (
+                <PostMetricBadge key={t} label={t} className="shadow-none !bg-white/5 !border-white/10" />
+              ))}
+            </div>
+          )}
         </div>
-        <p className="relative z-10 text-[0.65rem] font-bold text-zinc-400 dark:text-zinc-500 text-center uppercase tracking-widest">...and any other challenging technology</p>
+        <p className="relative z-10 text-[0.65rem] font-bold text-zinc-400 dark:text-zinc-500 text-center uppercase tracking-widest">{overview.footnote}</p>
       </div>
 
       <div
@@ -56,12 +85,16 @@ const Overview: React.FC<OverviewProps> = ({ me }) => {
         <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none mix-blend-overlay" />
         <p className="text-[0.65rem] font-black uppercase tracking-[0.25em] text-zinc-400 dark:text-zinc-500">I&apos;m a</p>
         <div className="mt-4">
-          <p className="text-2xl md:text-4xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-500 transition-transform duration-700 group-hover:translate-x-1">
-            DevOps Engineer
-          </p>
-          <p className="text-xl md:text-3xl font-black tracking-tighter text-zinc-400 dark:text-zinc-500 mt-1">
-            & Cloud Architect
-          </p>
+          {overview.rolePrimary && (
+            <p className="text-2xl md:text-4xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-500 transition-transform duration-700 group-hover:translate-x-1">
+              {overview.rolePrimary}
+            </p>
+          )}
+          {overview.roleSecondary && (
+            <p className="text-xl md:text-3xl font-black tracking-tighter text-zinc-400 dark:text-zinc-500 mt-1">
+              & {overview.roleSecondary}
+            </p>
+          )}
         </div>
       </div>
 

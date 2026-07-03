@@ -1,39 +1,13 @@
 /**
- * Simple utility to map category names to Tailwind CSS color classes.
- * This replaces the complex and opaque Colors/getColorClassByName system.
+ * Category color mapping. Add optional overrides here; unknown categories use a stable hash palette.
  */
-
 const CATEGORY_COLOR_MAP: Record<string, string> = {
-  DevOps: 'text-orange-500',
-  Cloud: 'text-blue-500',
-  Infrastructure: 'text-emerald-500',
-  Azure: 'text-cyan-500',
-  AWS: 'text-amber-500',
-  Kubernetes: 'text-indigo-500',
-  Terraform: 'text-purple-500',
-  Docker: 'text-blue-400',
-  SRE: 'text-emerald-500',
-  Security: 'text-rose-500',
-  Monitoring: 'text-rose-400',
-  Automation: 'text-violet-500',
-  Linux: 'text-zinc-600 dark:text-zinc-400',
   Personal: 'text-zinc-500',
   Other: 'text-zinc-400',
 }
 
 const CATEGORY_BG_MAP: Record<string, string> = {
-  DevOps: 'bg-orange-500',
-  Cloud: 'bg-blue-500',
-  Infrastructure: 'bg-emerald-500',
-  Azure: 'bg-cyan-500',
-  AWS: 'bg-amber-500',
-  Kubernetes: 'bg-indigo-500',
-  Terraform: 'bg-purple-500',
-  Docker: 'bg-blue-400',
-  SRE: 'bg-emerald-500',
-  Security: 'bg-rose-500',
-  Monitoring: 'bg-rose-400',
-  Automation: 'bg-violet-500',
+  Personal: 'bg-zinc-500',
   Other: 'bg-zinc-400',
 }
 

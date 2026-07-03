@@ -1,6 +1,7 @@
 import React from 'react'
 import { TPost } from '@/src/types'
 import { getCategoryTextColor } from '@/src/lib/utils/categoryColors'
+import { getPostAuthor } from '@/src/lib/utils/postAuthor'
 import FormattedDate from '@/src/components/ui/FormattedDate'
 import ThemedImage from '@/src/components/post/ThemedImage'
 import { pickCoverPost } from '@/src/lib/images/coverPost'
@@ -17,7 +18,7 @@ export const ArticleHero: React.FC<ArticleHeroProps> = ({ post }) => {
 
   return (
     <header
-      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-40 pb-12"
+      className="relative w-full max-w-6xl mx-auto px-4 sm:px-5 lg:px-16 pt-32 md:pt-40 pb-12"
       data-aos="fade-down"
     >
       <div className="relative w-full min-h-[500px] lg:min-h-[600px] rounded-[2.5rem] md:rounded-[3rem] overflow-hidden bg-zinc-900 shadow-2xl">
@@ -48,6 +49,13 @@ export const ArticleHero: React.FC<ArticleHeroProps> = ({ post }) => {
                   date={post.date.start_date}
                   className="text-xs font-bold text-white/70 uppercase tracking-[0.2em]"
                 />
+              </div>
+
+              <div className="flex items-center gap-3">
+                <div className="w-1.5 h-1.5 rounded-full bg-white/30" />
+                <span className="text-xs font-bold text-white/70 uppercase tracking-[0.2em]">
+                  {getPostAuthor(post)}
+                </span>
               </div>
 
               {post.tags && post.tags.length > 0 && (

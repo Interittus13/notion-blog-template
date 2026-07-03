@@ -40,15 +40,16 @@ export const me = {
     {
       url: `mailto:${siteConfig.author.email}`,
       icon: 'SiGmail',
-      fill: 'fill-[#DB4437]',
-      border: 'border-[#DB4437]',
-      shadow: 'shadow-pink-300',
-      text: 'text-[#DB4437]',
-      color: 'from-[#DB4437] to-[#DB4437]',
       name: 'Gmail',
     },
   ],
-  overview: [],
+  overview: {
+    specialty: 'Your focus areas\nand specialties',
+    specialtyTags: ['TypeScript', 'Next.js', 'Notion'],
+    footnote: '...and any other challenging technology',
+    rolePrimary: 'Writer',
+    roleSecondary: 'Developer',
+  },
   education: [
     {
       name: 'Your University',

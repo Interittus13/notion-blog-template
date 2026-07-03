@@ -22,7 +22,7 @@ const FormattedDate: FC<FormattedDateProps> = ({
     children
 }) => {
     if (!date || isNaN(new Date(date).getTime())) {
-        return <span className={className ?? "Invalid date"}></span>
+        return <span className={className}>Invalid date</span>
     }
 
     return (

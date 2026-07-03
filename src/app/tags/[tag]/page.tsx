@@ -1,5 +1,6 @@
 import { getPosts } from '@/src/lib/apis'
 import { filterPosts } from '@/src/lib/apis/filterPosts'
+import { toPublicPosts } from '@/src/lib/apis/toPublicPost'
 import PostInfiniteList from '@/src/components/post/PostInfiniteList'
 import { ListLayout } from '@/src/components/layout/ListLayout'
 import { Metadata } from 'next'
@@ -25,7 +26,7 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
   const tagPosts = filteredPosts.filter(post => (post.tags || []).includes(tag))
 
   return (
-    <main className="min-h-screen pt-20">
+    <main className="min-h-screen pb-20">
       <ListLayout>
         <div className="mb-12" data-aos="fade-up">
            <span className="text-[0.7rem] font-black uppercase tracking-[0.3em] text-zinc-400 mb-2 block">Browsing Tag</span>
@@ -35,7 +36,7 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
            <div className="h-1.5 w-24 bg-pink-500 rounded-full mt-4" />
         </div>
         <PostInfiniteList 
-          initialPosts={tagPosts.slice(0, 10)} 
+          initialPosts={toPublicPosts(tagPosts.slice(0, 10))}
           tag={tag}
         />
       </ListLayout>

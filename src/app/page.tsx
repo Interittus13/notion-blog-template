@@ -10,6 +10,7 @@ import JsonLd from '@/src/components/seo/JsonLd'
 import { getWebSiteJsonLd } from '@/src/lib/utils/structured-data'
 import { WidgetMeMedium } from '@/src/components/widgets/MeWidget'
 
+/** Must match REVALIDATE in @/src/config/blog (Next.js requires a literal here). */
 export const revalidate = 60
 export const metadata: Metadata = getMetadata({
   title: `${me.name} | Notes & Ideas`,
